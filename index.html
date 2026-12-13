@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ParkSmart: book your parking at Orbit Mall before you arrive. 4 garages, VIP spots, EV charging.">
+  <title>ParkSmart | Orbit Mall Parking</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%237c3aed'/><stop offset='1' stop-color='%23ec4899'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='72' font-size='62' text-anchor='middle' font-family='Arial' font-weight='bold' fill='white'>P</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== Header ===================== -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#" class="brand" id="brandLink">
+        <span class="brand__logo">P</span>
+        <span>ParkSmart <small id="mallNameSmall">Orbit Mall</small></span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <button class="tabs__btn is-active" data-view="book">Book parking</button>
+        <button class="tabs__btn" data-view="mine">My bookings <span class="badge" id="mineCount" hidden>0</span></button>
+      </nav>
+      <a href="https://yahia-saleh-jo.github.io/portfolio/" class="back">Portfolio &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== View 1: Book ===================== -->
+    <section class="view" id="view-book">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero__inner">
+          <p class="hero__eyebrow">🛍️ <span id="mallName">Orbit Mall</span> · Amman</p>
+          <h1>Your parking spot,<br><span class="grad-text">reserved before you arrive.</span></h1>
+          <p class="hero__lead">4 garages around the mall, VIP parking at the main entrance and EV charging. Open daily 9:00 to 24:00.</p>
+          <ul class="hero__stats" id="heroStats"></ul>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- Step 1: when -->
+        <form class="card when" id="whenForm" aria-label="Choose time">
+          <span class="step">1</span>
+          <label>Date
+            <input type="date" id="date" required>
+          </label>
+          <label>Arrival
+            <select id="start"></select>
+          </label>
+          <label>Duration
+            <select id="hours"></select>
+          </label>
+          <div class="when__price">
+            <span>Standard spot</span>
+            <strong id="pricePreview">1.50 JOD</strong>
+            <span class="vip-hint">VIP <b id="vipPreview">4.50 JOD</b></span>
+          </div>
+        </form>
+
+        <!-- Step 2: mall map -->
+        <section class="card" aria-labelledby="mapTitle">
+          <div class="card__head">
+            <span class="step">2</span>
+            <div>
+              <h2 id="mapTitle">Choose a garage</h2>
+              <p class="muted">Tap a garage on the mall map. Free spots are for the time you picked.</p>
+            </div>
+          </div>
+
+          <!-- Mall site plan: mall in the middle, a garage on each side -->
+          <div class="site" id="sitePlan">
+            <div class="site__road site__road--top">Airport Road</div>
+            <div class="site__road site__road--bottom">Mall Street</div>
+            <div class="site__mall" aria-hidden="true">
+              <div class="site__mall-name" id="siteMallName">Orbit Mall</div>
+              <div class="site__zones">
+                <span>🍔 Food court</span>
+                <span>🎬 Cinema</span>
+                <span>👗 Fashion</span>
+                <span>🛒 Hypermarket</span>
+                <span>🎮 Kids zone</span>
+                <span>☕ Cafés</span>
+              </div>
+              <div class="site__gates">
+                <span class="gate gate--n">Gate 1</span>
+                <span class="gate gate--e">Gate 2</span>
+                <span class="gate gate--s">Gate 3</span>
+                <span class="gate gate--w">Main entrance</span>
+              </div>
+            </div>
+            <!-- Garage buttons are added here by JavaScript -->
+          </div>
+        </section>
+
+        <!-- Step 3: spots -->
+        <section class="card" id="garageCard" aria-labelledby="garageTitle">
+          <div class="card__head">
+            <span class="step">3</span>
+            <div>
+              <h2 id="garageTitle">North Garage</h2>
+              <p class="muted" id="garageInfo"></p>
+            </div>
+          </div>
+
+          <div class="map-head">
+            <div class="levels" role="tablist" aria-label="Levels" id="levelTabs"></div>
+            <ul class="legend">
+              <li><i class="dot dot--free"></i>Free</li>
+              <li><i class="dot dot--taken"></i>Booked</li>
+              <li><i class="dot dot--vip"></i>VIP</li>
+              <li>⚡ EV</li>
+              <li>♿ Accessible</li>
+              <li>👪 Family</li>
+            </ul>
+          </div>
+
+          <p class="occupancy" id="occupancy"></p>
+          <div class="meter"><div class="meter__fill" id="meterFill"></div></div>
+
+          <!-- The parking level is drawn here by JavaScript -->
+          <div class="level" id="level"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================== View 2: My bookings ===================== -->
+    <section class="view wrap" id="view-mine" hidden>
+      <div class="page-title">
+        <h1>My bookings</h1>
+        <p class="muted">Bookings made on this device are listed here. You can also find one by its code.</p>
+      </div>
+
+      <form class="card find" id="findForm">
+        <label class="sr-only" for="findCode">Booking code</label>
+        <input type="text" id="findCode" placeholder="Booking code, e.g. PK-7Q2X" maxlength="7" autocomplete="off">
+        <button class="btn" type="submit">Find</button>
+      </form>
+      <p class="find__msg" id="findMsg" role="status"></p>
+
+      <div id="myList" class="tickets"></div>
+      <p class="empty" id="myEmpty">You have no bookings yet. <a href="#" data-goto="book">Book a spot</a></p>
+    </section>
+  </main>
+
+  <!-- ===================== Booking dialog ===================== -->
+  <dialog class="dialog" id="bookDialog">
+    <form method="dialog" id="bookForm" novalidate>
+      <div class="dialog__head" id="dlgHead">
+        <span class="dialog__type" id="dlgType">Standard</span>
+        <h2 id="dlgSpot">N-B1-A05</h2>
+        <p id="dlgWhere"></p>
+      </div>
+      <p class="dialog__when" id="dlgWhen"></p>
+      <ul class="perks" id="dlgPerks"></ul>
+
+      <label>Full name
+        <input type="text" name="name" required maxlength="60" autocomplete="name">
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" required placeholder="07XXXXXXXX" maxlength="10" autocomplete="tel">
+      </label>
+      <label>Car plate number
+        <input type="text" name="plate" required placeholder="e.g. 12-34567" maxlength="10">
+      </label>
+
+      <div class="dialog__total">
+        <span>Total</span>
+        <strong id="dlgPrice">0.00 JOD</strong>
+      </div>
+      <p class="form-error" id="bookError" role="alert"></p>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" id="cancelDialog">Cancel</button>
+        <button type="submit" class="btn" value="confirm">Confirm booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== Ticket dialog ===================== -->
+  <dialog class="dialog" id="ticketDialog">
+    <div id="ticketBody"></div>
+    <div class="dialog__actions">
+      <button class="btn" id="closeTicket">Done</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <p>ParkSmart by <a href="https://yahia-saleh-jo.github.io/portfolio/">Yahia Saleh</a>. Demo project with a fictional mall: bookings are saved in this browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
