@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ParkSmart: book a parking spot at the mall garage before you arrive.">
+  <title>ParkSmart | Mall Parking Booking</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2338bdf8'/><text x='50' y='72' font-size='64' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230f172a'>P</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= Header ================= -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#book" class="brand"><span class="brand__logo">P</span> ParkSmart</a>
+      <nav class="tabs" aria-label="Sections">
+        <button class="tabs__btn is-active" data-view="book">Book a spot</button>
+        <button class="tabs__btn" data-view="mine">My bookings</button>
+      </nav>
+      <a href="https://yahia-saleh-jo.github.io/portfolio/" class="back">&larr; Portfolio</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= View 1: Book ================= -->
+    <section class="view" id="view-book">
+
+      <div class="hero">
+        <h1>Book your mall parking in seconds</h1>
+        <p>Pick your time, choose a free spot on the map, and drive straight in. Open daily 9:00 to 24:00.</p>
+      </div>
+
+      <!-- Step 1: when -->
+      <form class="panel when" id="whenForm" aria-label="Choose time">
+        <label>Date
+          <input type="date" id="date" required>
+        </label>
+        <label>Arrival
+          <select id="start"></select>
+        </label>
+        <label>Duration
+          <select id="hours"></select>
+        </label>
+        <div class="when__price">
+          <span>Estimated price</span>
+          <strong id="pricePreview">1.00 JOD</strong>
+        </div>
+      </form>
+
+      <!-- Step 2: where -->
+      <div class="panel">
+        <div class="map-head">
+          <div class="floors" role="tablist" aria-label="Floors" id="floorTabs"></div>
+          <ul class="legend">
+            <li><i class="dot dot--free"></i>Free</li>
+            <li><i class="dot dot--taken"></i>Booked</li>
+            <li><i class="dot dot--selected"></i>Selected</li>
+            <li>⚡ EV charging</li>
+            <li>♿ Accessible</li>
+            <li>👪 Family</li>
+          </ul>
+        </div>
+
+        <p class="occupancy" id="occupancy"></p>
+
+        <!-- The parking map is drawn here by JavaScript -->
+        <div class="lot" id="lot" aria-label="Parking map"></div>
+        <div class="lane" aria-hidden="true">⟵ &nbsp; Drive lane &nbsp; ⟶</div>
+        <div class="lot" id="lot2" aria-label="Parking map, second row"></div>
+      </div>
+    </section>
+
+    <!-- ================= View 2: My bookings ================= -->
+    <section class="view" id="view-mine" hidden>
+      <div class="hero">
+        <h1>My bookings</h1>
+        <p>Bookings made on this device are listed below. You can also find one by its code.</p>
+      </div>
+
+      <form class="panel find" id="findForm">
+        <label class="sr-only" for="findCode">Booking code</label>
+        <input type="text" id="findCode" placeholder="Booking code, e.g. PK-7Q2X" maxlength="7" autocomplete="off">
+        <button class="btn" type="submit">Find</button>
+      </form>
+      <p class="find__msg" id="findMsg" role="status"></p>
+
+      <div id="myList" class="tickets"></div>
+      <p class="empty" id="myEmpty">You have no bookings yet.</p>
+    </section>
+  </main>
+
+  <!-- ================= Booking dialog ================= -->
+  <dialog class="dialog" id="bookDialog">
+    <form method="dialog" id="bookForm" novalidate>
+      <h2>Book spot <span id="dlgSpot">P1-A01</span></h2>
+      <p class="dialog__when" id="dlgWhen"></p>
+
+      <label>Full name
+        <input type="text" name="name" required maxlength="60" autocomplete="name">
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" required placeholder="07XXXXXXXX" maxlength="10" autocomplete="tel">
+      </label>
+      <label>Car plate number
+        <input type="text" name="plate" required placeholder="e.g. 12-34567" maxlength="10">
+      </label>
+
+      <div class="dialog__total">
+        <span>Total</span>
+        <strong id="dlgPrice">0.00 JOD</strong>
+      </div>
+      <p class="form-error" id="bookError" role="alert"></p>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" id="cancelDialog">Cancel</button>
+        <button type="submit" class="btn" value="confirm">Confirm booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= Ticket dialog (after booking) ================= -->
+  <dialog class="dialog" id="ticketDialog">
+    <div id="ticketBody"></div>
+    <div class="dialog__actions">
+      <button class="btn" id="closeTicket">Done</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot wrap">
+    <p>ParkSmart by Yahia Saleh. Demo project: bookings are saved in this browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

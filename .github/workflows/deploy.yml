@@ -1,0 +1,29 @@
+# Publishes the site to GitHub Pages: copies the files on main to the
+# gh-pages branch, which GitHub Pages serves at
+#   https://yahia-saleh-jo.github.io/parksmart/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish to the gh-pages branch
+        run: |
+          mkdir _site
+          cp index.html style.css app.js .nojekyll _site/
+          cd _site
+          git init -q -b gh-pages
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

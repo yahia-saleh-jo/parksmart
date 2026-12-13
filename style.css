@@ -1,0 +1,177 @@
+/* ==========================================================================
+   ParkSmart - styles
+   Uses the same colors as the portfolio so both look like one product.
+   ========================================================================== */
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --free: #4ade80;
+  --taken: #f87171;
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.wrap { width: 92%; max-width: 1050px; margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Header ---------- */
+.topbar { border-bottom: 1px solid var(--surface); position: sticky; top: 0; background: rgba(15, 23, 42, .9); backdrop-filter: blur(8px); z-index: 10; }
+.topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.2rem; }
+.brand__logo { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--primary); color: var(--bg); }
+.back { color: var(--primary); text-decoration: none; font-weight: 600; white-space: nowrap; }
+
+.tabs { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 12px; }
+.tabs__btn { border: 0; background: none; color: var(--muted); padding: 7px 14px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; }
+.tabs__btn.is-active { background: var(--primary); color: var(--bg); }
+
+/* ---------- Common ---------- */
+.hero { text-align: center; margin: 34px 0 22px; }
+.hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.hero p { color: var(--muted); }
+
+.panel { background: var(--surface); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+
+label { display: flex; flex-direction: column; gap: 5px; font-size: .9rem; font-weight: 600; }
+input, select {
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: inherit; font-weight: 400;
+}
+input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+.btn { background: var(--primary); color: var(--bg); border: 0; border-radius: 10px; padding: 11px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn--danger { background: transparent; color: var(--taken); border: 1px solid var(--taken); padding: 7px 14px; }
+
+.muted { color: var(--muted); }
+.empty { color: var(--muted); text-align: center; padding: 18px; }
+.form-error { color: var(--taken); font-size: .9rem; min-height: 1.2em; }
+
+/* ---------- Step 1: when ---------- */
+.when { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 14px; align-items: end; }
+.when__price { text-align: right; }
+.when__price span { display: block; color: var(--muted); font-size: .85rem; }
+.when__price strong { font-size: 1.5rem; color: var(--primary); }
+
+/* ---------- Step 2: map ---------- */
+.map-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.floors { display: flex; gap: 8px; }
+.floors button {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  padding: 8px 16px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.floors button[aria-selected="true"] { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+.floors small { font-weight: 400; opacity: .8; margin-left: 4px; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.dot--free { background: var(--free); }
+.dot--taken { background: var(--taken); }
+.dot--selected { background: var(--primary); }
+
+.occupancy { color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
+
+/* 12 spots per row; each spot is a button */
+.lot { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+.spot {
+  height: 72px;
+  border-radius: 8px;
+  border: 2px solid var(--free);
+  background: rgba(74, 222, 128, .1);
+  color: var(--text);
+  font: inherit; font-size: .75rem; font-weight: 700;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+.spot:hover:not(:disabled) { transform: translateY(-3px); background: rgba(74, 222, 128, .25); }
+.spot__icon { font-size: 1rem; line-height: 1; }
+.spot.is-taken { border-color: var(--taken); background: rgba(248, 113, 113, .15); cursor: not-allowed; opacity: .75; }
+.spot.is-taken .spot__icon::before { content: "🚗"; }
+.spot.is-selected { border-color: var(--primary); background: rgba(56, 189, 248, .3); }
+
+.lane {
+  text-align: center; color: var(--muted); letter-spacing: 3px; font-size: .8rem;
+  border-block: 2px dashed var(--border); margin: 12px 0; padding: 10px 0;
+}
+
+/* ---------- My bookings ---------- */
+.find { display: flex; gap: 10px; }
+.find input { flex: 1; min-width: 0; text-transform: uppercase; }
+.find__msg { margin: -6px 0 14px; color: var(--muted); min-height: 1.2em; }
+
+.tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+/* A booking looks like a parking ticket */
+.ticket {
+  background: var(--surface); border-radius: var(--radius); overflow: hidden;
+  border-left: 6px solid var(--primary);
+}
+.ticket.is-past { border-left-color: var(--muted); opacity: .7; }
+.ticket__top { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: var(--surface-2); }
+.ticket__code { font-family: Consolas, monospace; font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; color: var(--primary); }
+.ticket__spot { font-size: 1.6rem; font-weight: 800; }
+.ticket__body { padding: 14px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: .9rem; }
+.ticket__body span { color: var(--muted); display: block; font-size: .8rem; }
+.ticket__foot { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 16px; }
+.ticket__price { font-weight: 800; font-size: 1.1rem; }
+
+/* ---------- Dialogs ---------- */
+.dialog {
+  margin: auto; border: 0; border-radius: var(--radius); padding: 26px;
+  width: min(440px, 92vw); background: var(--surface); color: var(--text);
+}
+.dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.dialog form { display: flex; flex-direction: column; gap: 12px; }
+.dialog h2 span { color: var(--primary); }
+.dialog__when { color: var(--muted); margin-top: -6px; }
+.dialog__total { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg); border-radius: 10px; }
+.dialog__total strong { font-size: 1.4rem; color: var(--primary); }
+.dialog__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+.success { text-align: center; margin-bottom: 14px; }
+.success__icon { font-size: 2.6rem; }
+
+/* ---------- Toast message ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px);
+  width: max-content; max-width: 90vw; text-align: center;
+  background: var(--surface-2); padding: 12px 20px; border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4); opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+.foot { color: var(--muted); font-size: .85rem; text-align: center; padding: 26px 0 34px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 820px) {
+  .when { grid-template-columns: 1fr 1fr; }
+  .when label:first-child { grid-column: span 2; }
+  .when__price { grid-column: span 2; text-align: center; }
+  .lot { grid-template-columns: repeat(6, 1fr); }
+  .spot { height: auto; aspect-ratio: 3 / 4; }   /* keeps a parking-spot shape */
+}
+
+@media (max-width: 560px) {
+  .topbar__inner { height: auto; padding: 10px 0; flex-wrap: wrap; }
+  .tabs { order: 3; width: 100%; }
+  .tabs__btn { flex: 1; }
+  .lot { gap: 6px; }
+  .spot { font-size: .65rem; }
+}
